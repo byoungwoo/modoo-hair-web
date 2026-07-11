@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { getStyleFeed, type Gender, type StyleFeedItem } from '../api/styleApi'
+import { useSearchParams } from 'react-router-dom'
+import { getStyleFeed, type StyleFeedItem } from '../api/styleApi'
 import { StyleCard } from '../components/StyleCard'
 
-const genders: Array<{ label: string; value: Gender }> = [
-  { label: '남자', value: 'MALE' },
-  { label: '여자', value: 'FEMALE' },
+const tags = [
+  { label: '전체', value: '' },
+  { label: '#투블럭', value: 'two-block' },
+  { label: '#가일컷', value: 'gailcut' },
+  { label: '#리프컷', value: 'leafcut' },
+  { label: '#직모', value: '직모' },
 ]
 
 export function StyleFeedPage() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const rawGender = searchParams.get('gender')
-  const activeGender: Gender = rawGender === 'FEMALE' ? 'FEMALE' : 'MALE'
+  const activeTag = searchParams.get('tag') ?? ''
 
   const [items, setItems] = useState<StyleFeedItem[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -23,7 +25,7 @@ export function StyleFeedPage() {
     setIsLoading(true)
     setError(null)
 
-    void getStyleFeed(activeGender)
+    void getStyleFeed(activeTag)
       .then((data) => {
         if (!ignore) {
           setItems(data)
@@ -43,42 +45,45 @@ export function StyleFeedPage() {
     return () => {
       ignore = true
     }
-  }, [activeGender])
+  }, [activeTag])
+
+  const selectTag = (tag: string) => {
+    if (tag) {
+      setSearchParams({ tag })
+      return
+    }
+
+    setSearchParams({})
+  }
 
   return (
     <div className="app-shell">
       <main className="page">
-        <section className="hero-panel">
-          <span className="hero-kicker">Style Feed</span>
-          <h1 className="hero-title">{activeGender === 'MALE' ? '남자 스타일 피드' : '여자 스타일 피드'}</h1>
-          <p className="hero-copy">
-            마음에 드는 스타일을 먼저 보고, 다음 Phase에서 “내 근처에서 이거 잘하는 곳 보기”로 디자이너
-            리스트에 연결합니다.
-          </p>
-        </section>
-
-        <div className="feed-toolbar">
-          <div className="gender-tabs" role="tablist" aria-label="스타일 성별 필터">
-            {genders.map((gender) => (
-              <button
-                key={gender.value}
-                type="button"
-                className={`gender-tab${activeGender === gender.value ? ' is-active' : ''}`}
-                onClick={() => setSearchParams({ gender: gender.value })}
-              >
-                {gender.label}
-              </button>
-            ))}
+        <header className="feed-header">
+          <div>
+            <p className="feed-header__eyebrow">Modoo Hair</p>
+            <h1 className="feed-header__title">스타일 피드</h1>
           </div>
-          <Link className="ghost-link" to="/">
-            성별 다시 선택하기
-          </Link>
+          <span className="feed-header__badge">남성 스타일 MVP</span>
+        </header>
+
+        <div className="tag-strip" role="tablist" aria-label="스타일 태그 필터">
+          {tags.map((tag) => (
+            <button
+              key={tag.label}
+              type="button"
+              className={`tag-chip${activeTag === tag.value ? ' is-active' : ''}`}
+              onClick={() => selectTag(tag.value)}
+            >
+              {tag.label}
+            </button>
+          ))}
         </div>
 
         {isLoading ? (
           <section className="status-panel">
-            <h2 className="status-panel__title">피드를 불러오는 중</h2>
-            <p className="status-panel__copy">mock API에서 스타일 카드를 가져오고 있습니다.</p>
+            <h2 className="status-panel__title">불러오는 중</h2>
+            <p className="status-panel__copy">스타일을 가져오고 있습니다.</p>
           </section>
         ) : null}
 
@@ -94,6 +99,14 @@ export function StyleFeedPage() {
             {items.map((item) => (
               <StyleCard key={item.styleId} item={item} />
             ))}
+            {items.length === 0 ? (
+              <div className="empty-panel">
+                <h2>표시할 스타일이 없습니다</h2>
+                <button type="button" className="text-button" onClick={() => selectTag('')}>
+                  전체 보기
+                </button>
+              </div>
+            ) : null}
           </section>
         ) : null}
       </main>

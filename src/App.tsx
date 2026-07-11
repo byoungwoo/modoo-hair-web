@@ -1,14 +1,19 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import './App.css'
-import { GenderSelectPage } from './pages/GenderSelectPage'
+import { DesignerDetailPage } from './pages/DesignerDetailPage'
+import { DesignerListPage } from './pages/DesignerListPage'
+import { StyleDetailPage } from './pages/StyleDetailPage'
 import { StyleFeedPage } from './pages/StyleFeedPage'
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<GenderSelectPage />} />
-        <Route path="/styles" element={<StyleFeedPage />} />
+        <Route path="/" element={<StyleFeedPage />} />
+        <Route path="/styles" element={<Navigate to="/" replace />} />
+        <Route path="/styles/:styleId" element={<StyleDetailPage />} />
+        <Route path="/styles/:styleId/designers" element={<DesignerListPage />} />
+        <Route path="/designers/:designerId" element={<DesignerDetailPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
