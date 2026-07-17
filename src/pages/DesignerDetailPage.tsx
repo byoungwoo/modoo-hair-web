@@ -84,7 +84,11 @@ export function DesignerDetailPage() {
         </Link>
 
         <section className="designer-detail">
-          <div className="designer-detail__hero" />
+          <div className="designer-detail__hero">
+            {designer.heroImageUrl ? (
+              <img src={designer.heroImageUrl} alt={`${designer.name} 시술 사진`} className="designer-detail__hero-img" />
+            ) : null}
+          </div>
 
           <div className="designer-detail__body">
             <header className="designer-detail__header">
@@ -127,7 +131,11 @@ export function DesignerDetailPage() {
               <h2 className="related-section__title">{designer.hairTypeLabel} 고객 시술 사례</h2>
               <div className="portfolio-grid">
                 {designer.portfolios.map((portfolio) => (
-                  <div key={portfolio.portfolioId} className="portfolio-tile" />
+                  <div key={portfolio.portfolioId} className="portfolio-tile">
+                    {portfolio.imageUrl ? (
+                      <img src={portfolio.imageUrl} alt="시술 사례" className="portfolio-tile__img" />
+                    ) : null}
+                  </div>
                 ))}
               </div>
             </section>

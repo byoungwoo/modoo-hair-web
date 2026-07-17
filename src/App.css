@@ -114,9 +114,16 @@
 .style-card__image {
   position: relative;
   aspect-ratio: 4 / 5;
+  overflow: hidden;
   background:
     linear-gradient(180deg, rgba(20, 28, 24, 0.04), rgba(20, 28, 24, 0.22)),
     linear-gradient(135deg, #d9e5de 0%, #f3e2d2 48%, #8fa58e 100%);
+}
+
+.style-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .style-card:nth-child(2n) .style-card__image {
@@ -650,10 +657,17 @@
 }
 
 .designer-detail__hero {
+  overflow: hidden;
   min-height: 300px;
   background:
     linear-gradient(180deg, rgba(20, 28, 24, 0.04), rgba(20, 28, 24, 0.22)),
     linear-gradient(135deg, #e7ece9 0%, #d7e1ef 52%, #d48474 100%);
+}
+
+.designer-detail__hero-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
 }
 
 .designer-detail__body {
@@ -700,11 +714,18 @@
 }
 
 .portfolio-tile {
+  overflow: hidden;
   min-height: 112px;
   border-radius: 8px;
   background:
     linear-gradient(180deg, rgba(20, 28, 24, 0.04), rgba(20, 28, 24, 0.2)),
     linear-gradient(135deg, #d9e5de 0%, #f3e2d2 48%, #8fa58e 100%);
+}
+
+.portfolio-tile__img {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
 }
 
 .price-panel {

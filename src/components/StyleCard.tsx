@@ -9,6 +9,9 @@ export function StyleCard({ item }: StyleCardProps) {
   return (
     <Link className="style-card" to={`/styles/${item.styleId}`} aria-label={`${item.styleName} 상세 보기`}>
       <div className="style-card__image" data-category={item.category}>
+        {item.imageUrl ? (
+          <img src={item.imageUrl} alt={item.styleName} className="style-card__img" />
+        ) : null}
         <span className={`difficulty-badge difficulty-badge--${item.difficulty.toLowerCase()}`}>
           {item.difficultyLabel}
         </span>

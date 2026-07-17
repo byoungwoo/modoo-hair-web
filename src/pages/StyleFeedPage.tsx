@@ -5,10 +5,10 @@ import { StyleCard } from '../components/StyleCard'
 
 const tags = [
   { label: '전체', value: '' },
-  { label: '#투블럭', value: 'two-block' },
-  { label: '#가일컷', value: 'gailcut' },
-  { label: '#리프컷', value: 'leafcut' },
-  { label: '#직모', value: '직모' },
+  { label: '#투블럭', value: '#투블럭' },
+  { label: '#가일컷', value: '#가일컷' },
+  { label: '#리프컷', value: '#리프컷' },
+  { label: '#남자펌', value: '#남자펌' },
 ]
 
 export function StyleFeedPage() {
