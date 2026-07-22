@@ -12,7 +12,7 @@ export type MatchedDesigner = {
   styleCount: number
   hairTypeCustomerCount: number
   revisitRate: number
-  priceFrom: number
+  priceFrom: number | null
   matchReason: string
 }
 
@@ -40,8 +40,8 @@ export type DesignerDetail = {
   hairTypeCustomerCount: number
   revisitRate: number
   strengthStyles: string[]
-  priceMin: number
-  priceMax: number
+  priceMin: number | null
+  priceMax: number | null
   portfolios: DesignerPortfolio[]
 }
 

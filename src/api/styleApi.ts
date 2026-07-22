@@ -7,7 +7,7 @@ export type StyleFeedItem = {
   imageUrl: string | null
   difficulty: 'EASY' | 'NORMAL' | 'HARD' | string
   difficultyLabel: string
-  priceFrom: number
+  priceFrom: number | null
   tags: string[]
 }
 

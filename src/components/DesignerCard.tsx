@@ -27,7 +27,9 @@ export function DesignerCard({ designer, to }: DesignerCardProps) {
         ) : (
           <p className="designer-card__reason">{designer.matchReason}</p>
         )}
-        <p className="designer-card__price">예상 {designer.priceFrom.toLocaleString()}원~</p>
+        <p className="designer-card__price">
+          {designer.priceFrom != null ? `예상 ${designer.priceFrom.toLocaleString()}원~` : '가격 문의'}
+        </p>
       </div>
     </Link>
   )

@@ -142,9 +142,7 @@ export function DesignerDetailPage() {
 
             <section className="price-panel">
               <span>{designer.styleName} 기준</span>
-              <strong>
-                {designer.priceMin.toLocaleString()} ~ {designer.priceMax.toLocaleString()}원
-              </strong>
+              <strong>{formatPriceRange(designer.priceMin, designer.priceMax)}</strong>
             </section>
 
             <a className="primary-action primary-action--link" href={designer.instagramUrl} target="_blank" rel="noreferrer">
@@ -155,6 +153,22 @@ export function DesignerDetailPage() {
       </main>
     </div>
   )
+}
+
+function formatPriceRange(priceMin: number | null, priceMax: number | null) {
+  if (priceMin != null && priceMax != null) {
+    return `${priceMin.toLocaleString()} ~ ${priceMax.toLocaleString()}원`
+  }
+
+  if (priceMin != null) {
+    return `${priceMin.toLocaleString()}원~`
+  }
+
+  if (priceMax != null) {
+    return `최대 ${priceMax.toLocaleString()}원`
+  }
+
+  return '가격 문의'
 }
 
 function normalizeHairType(value: string | null): HairType {

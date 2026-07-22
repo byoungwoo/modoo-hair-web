@@ -19,7 +19,9 @@ export function StyleCard({ item }: StyleCardProps) {
       <div className="style-card__body">
         <div className="style-card__heading">
           <h3 className="style-card__title">{item.styleName}</h3>
-          <div className="style-card__price">최저 {item.priceFrom.toLocaleString()}원~</div>
+          <div className="style-card__price">
+            {item.priceFrom != null ? `최저 ${item.priceFrom.toLocaleString()}원~` : '가격 문의'}
+          </div>
         </div>
         <div className="style-card__tags">
           {item.tags.map((tag) => (
