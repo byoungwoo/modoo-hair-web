@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { getRequestErrorMessage } from '../api/client'
 import { getMatchedDesigners, type Area, type HairType, type MatchedDesignerList } from '../api/designerApi'
 import { DesignerCard } from '../components/DesignerCard'
+import { LoadingStatus, RetryButton } from '../components/RequestStatus'
 
 const areas: Array<{ label: string; value: Area }> = [
   { label: '홍대', value: 'HONGDAE' },
@@ -37,9 +39,9 @@ export function DesignerListPage() {
           setData(response)
         }
       })
-      .catch(() => {
+      .catch((requestError: unknown) => {
         if (!ignore) {
-          setError('디자이너 목록을 불러오지 못했습니다.')
+          setError(getRequestErrorMessage(requestError, '디자이너 목록을 불러오지 못했습니다.'))
         }
       })
       .finally(() => {
@@ -82,17 +84,13 @@ export function DesignerListPage() {
           ))}
         </div>
 
-        {isLoading ? (
-          <section className="status-panel">
-            <h2 className="status-panel__title">불러오는 중</h2>
-            <p className="status-panel__copy">선택한 조건에 맞는 디자이너를 찾고 있습니다.</p>
-          </section>
-        ) : null}
+        {isLoading ? <LoadingStatus initialMessage="선택한 조건에 맞는 디자이너를 찾고 있습니다." /> : null}
 
         {!isLoading && error ? (
           <section className="status-panel">
             <h2 className="status-panel__title">불러오지 못했습니다</h2>
             <p className="status-panel__copy">{error}</p>
+            <RetryButton />
           </section>
         ) : null}
 

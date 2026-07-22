@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { getRequestErrorMessage } from '../api/client'
 import { getDesignerDetail, type DesignerDetail, type HairType } from '../api/designerApi'
+import { LoadingStatus, RetryButton } from '../components/RequestStatus'
 
 export function DesignerDetailPage() {
   const { designerId } = useParams()
@@ -31,9 +33,9 @@ export function DesignerDetailPage() {
           setDesigner(response)
         }
       })
-      .catch(() => {
+      .catch((requestError: unknown) => {
         if (!ignore) {
-          setError('디자이너 상세를 불러오지 못했습니다.')
+          setError(getRequestErrorMessage(requestError, '디자이너 상세를 불러오지 못했습니다.'))
         }
       })
       .finally(() => {
@@ -51,10 +53,7 @@ export function DesignerDetailPage() {
     return (
       <div className="app-shell">
         <main className="page designer-page">
-          <section className="status-panel">
-            <h1 className="status-panel__title">불러오는 중</h1>
-            <p className="status-panel__copy">디자이너 정보를 가져오고 있습니다.</p>
-          </section>
+          <LoadingStatus initialMessage="디자이너 정보를 가져오고 있습니다." />
         </main>
       </div>
     )
@@ -70,6 +69,7 @@ export function DesignerDetailPage() {
           <section className="status-panel status-panel--detail">
             <h1 className="status-panel__title">불러오지 못했습니다</h1>
             <p className="status-panel__copy">{error ?? '디자이너 정보를 찾을 수 없습니다.'}</p>
+            <RetryButton />
           </section>
         </main>
       </div>

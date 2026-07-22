@@ -1,4 +1,4 @@
-import axios from 'axios'
+import { api } from './client'
 
 export type HairType = 'STRAIGHT' | 'WAVY' | 'CURLY' | 'UNKNOWN'
 export type Area = 'HONGDAE' | 'GANGNAM'
@@ -50,10 +50,6 @@ type ApiResponse<T> = {
   data: T
   message: string
 }
-
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080/api/v1',
-})
 
 export async function getMatchedDesigners(styleId: number, area: Area, hair: HairType) {
   const response = await api.get<ApiResponse<MatchedDesignerList>>(`/styles/${styleId}/designers`, {

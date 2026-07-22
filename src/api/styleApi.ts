@@ -1,4 +1,4 @@
-import axios from 'axios'
+import { api } from './client'
 
 export type StyleFeedItem = {
   styleId: number
@@ -42,10 +42,6 @@ type ApiResponse<T> = {
   data: T
   message: string
 }
-
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080/api/v1',
-})
 
 export async function getStyleFeed(tag?: string) {
   const response = await api.get<ApiResponse<StyleFeedItem[]>>('/styles/feed', {

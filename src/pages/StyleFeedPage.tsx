@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { getRequestErrorMessage } from '../api/client'
 import { getStyleFeed, type StyleFeedItem } from '../api/styleApi'
+import { LoadingStatus, RetryButton } from '../components/RequestStatus'
 import { StyleCard } from '../components/StyleCard'
 
 const tags = [
@@ -31,9 +33,9 @@ export function StyleFeedPage() {
           setItems(data)
         }
       })
-      .catch(() => {
+      .catch((requestError: unknown) => {
         if (!ignore) {
-          setError('스타일 피드를 불러오지 못했습니다. 백엔드가 실행 중인지 확인해주세요.')
+          setError(getRequestErrorMessage(requestError, '스타일 피드를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'))
         }
       })
       .finally(() => {
@@ -80,17 +82,13 @@ export function StyleFeedPage() {
           ))}
         </div>
 
-        {isLoading ? (
-          <section className="status-panel">
-            <h2 className="status-panel__title">불러오는 중</h2>
-            <p className="status-panel__copy">스타일을 가져오고 있습니다.</p>
-          </section>
-        ) : null}
+        {isLoading ? <LoadingStatus initialMessage="스타일을 가져오고 있습니다." /> : null}
 
         {!isLoading && error ? (
           <section className="status-panel">
             <h2 className="status-panel__title">피드를 불러오지 못했습니다</h2>
             <p className="status-panel__copy">{error}</p>
+            <RetryButton />
           </section>
         ) : null}
 

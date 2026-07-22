@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { getRequestErrorMessage } from '../api/client'
 import type { HairType } from '../api/designerApi'
 import { getStyleDetail, type HairTypeFit, type StyleDetail } from '../api/styleApi'
 import { HairTypeBottomSheet } from '../components/HairTypeBottomSheet'
+import { LoadingStatus, RetryButton } from '../components/RequestStatus'
 
 const hairTypeLabels: Array<{ key: keyof HairTypeFit; label: string }> = [
   { key: 'straight', label: '직모' },
@@ -50,9 +52,9 @@ export function StyleDetailPage() {
           setStyle(data)
         }
       })
-      .catch(() => {
+      .catch((requestError: unknown) => {
         if (!ignore) {
-          setError('스타일 상세를 불러오지 못했습니다.')
+          setError(getRequestErrorMessage(requestError, '스타일 상세를 불러오지 못했습니다.'))
         }
       })
       .finally(() => {
@@ -83,10 +85,7 @@ export function StyleDetailPage() {
     return (
       <div className="app-shell">
         <main className="page">
-          <section className="status-panel">
-            <h1 className="status-panel__title">불러오는 중</h1>
-            <p className="status-panel__copy">스타일 스펙을 가져오고 있습니다.</p>
-          </section>
+          <LoadingStatus initialMessage="스타일 스펙을 가져오고 있습니다." />
         </main>
       </div>
     )
@@ -102,6 +101,7 @@ export function StyleDetailPage() {
           <section className="status-panel status-panel--detail">
             <h1 className="status-panel__title">불러오지 못했습니다</h1>
             <p className="status-panel__copy">{error ?? '스타일 정보를 찾을 수 없습니다.'}</p>
+            <RetryButton />
           </section>
         </main>
       </div>
