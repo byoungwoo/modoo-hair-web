@@ -301,6 +301,14 @@
     linear-gradient(135deg, #d9e5de 0%, #f3e2d2 48%, #8fa58e 100%);
 }
 
+.style-detail__hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .style-detail__body {
   display: grid;
   gap: 18px;
