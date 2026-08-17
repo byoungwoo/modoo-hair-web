@@ -117,6 +117,9 @@ export function StyleDetailPage() {
 
         <section className="style-detail">
           <div className="style-detail__hero">
+            {style.imageUrl ? (
+              <img src={style.imageUrl} alt={style.styleName} className="style-detail__hero-img" />
+            ) : null}
             <span className={`difficulty-badge difficulty-badge--${style.difficulty.toLowerCase()}`}>
               {style.difficultyLabel}
             </span>
